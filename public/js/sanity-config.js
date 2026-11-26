@@ -10,7 +10,10 @@ export const sanityConfig = {
   projectId: 'u125nrmq',
   dataset: 'production',
   apiVersion: '2025-02-19',
-  useCdn: true, // fast, cached reads from Sanity's worldwide CDN
+  /* false = read straight from Sanity's live API, so a newly published writing
+     appears for visitors immediately. (The cached CDN could take ~2 minutes.)
+     Sanity's free plan allows 250,000 such requests a month — plenty for a journal. */
+  useCdn: false,
 
   /* Sample posts/books (from /js/data) are switched OFF: everything shown is
      real content from Sanity, so every item can be edited and deleted in
