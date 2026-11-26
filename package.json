@@ -1,0 +1,25 @@
+{
+  "name": "fabiha-literary-journal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A personal literary journal: writings, book photographs and reflections.",
+  "scripts": {
+    "dev": "concurrently -n css,site -c magenta,green \"npm:watch:css\" \"netlify dev\"",
+    "dev:static": "concurrently -n css,site -c magenta,green \"npm:watch:css\" \"npm:serve\"",
+    "watch:css": "tailwindcss -i src/styles.css -o public/css/styles.css --watch",
+    "serve": "node scripts/serve.js",
+    "build": "tailwindcss -i src/styles.css -o public/css/styles.css --minify",
+    "set-password": "node scripts/set-password.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.0.7",
+    "live-server": "^1.2.2",
+    "netlify-cli": "^27.20.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.11",
+    "@sanity/client": "^8.17.0"
+  }
+}

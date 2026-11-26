@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="An open book on a reading desk beside a cup of coffee and a sprig of leaves">
+  <rect width="1200" height="800" fill="#e8dccb"/>
+  <rect width="1200" height="800" fill="#d9c9b4" opacity=".35"/>
+  <!-- open book -->
+  <path d="M300 220c110-30 210-20 300 30v390c-90-50-190-60-300-30z" fill="#fbf8f3"/>
+  <path d="M900 220c-110-30-210-20-300 30v390c90-50 190-60 300-30z" fill="#f5efe6"/>
+  <path d="M600 250v390" stroke="#d9c9b4" stroke-width="3"/>
+  <g stroke="#d9c9b4" stroke-width="5" stroke-linecap="round">
+    <path d="M350 290h190M350 330h200M350 370h170M350 410h200M350 450h180M350 490h140"/>
+    <path d="M655 300h190M655 340h180M655 380h195M655 420h160M655 460h185"/>
+  </g>
+  <path d="M780 230v130l18-16 18 16V226" fill="#a5736a"/>
+  <!-- cup -->
+  <ellipse cx="1030" cy="600" rx="110" ry="40" fill="#fbf8f3"/>
+  <ellipse cx="1030" cy="560" rx="70" ry="26" fill="#fbf8f3" stroke="#ece3d6" stroke-width="4"/>
+  <ellipse cx="1030" cy="560" rx="56" ry="18" fill="#8f7765"/>
+  <ellipse cx="1018" cy="556" rx="18" ry="5" fill="#b58b6e"/>
+  <!-- leaves -->
+  <path d="M60 680c80-60 160-80 260-70" fill="none" stroke="#6f7e64" stroke-width="5"/>
+  <g fill="#a8b39d"><ellipse cx="130" cy="640" rx="34" ry="13" transform="rotate(-35 130 640)"/><ellipse cx="190" cy="615" rx="34" ry="13" transform="rotate(-20 190 615)"/><ellipse cx="250" cy="605" rx="32" ry="12" transform="rotate(-8 250 605)"/><ellipse cx="160" cy="680" rx="30" ry="12" transform="rotate(10 160 680)"/></g>
+  <!-- pencil -->
+  <rect x="120" y="140" width="220" height="14" rx="3" fill="#c9a29a" transform="rotate(-12 230 147)"/>
+</svg>

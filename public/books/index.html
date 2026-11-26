@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bookshelf — The Footnote</title>
+  <meta name="description" content="Fabiha's bookshelf: what she is reading now, books she has read, and the ones she wants to read next.">
+  <meta name="theme-color" content="#fbf8f3">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Cormorant Garamond (headings), Lora (reading), DM Sans (interface) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- Lets the CSS know JavaScript is on (used for the gentle fade-in effect) -->
+  <script src="/js/early.js"></script>
+  <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/site.js"></script>
+  <!-- Owner Edit Mode: does nothing for visitors -->
+  <script src="/js/owner/loader.js" defer></script>
+  <script type="module" src="/js/pages/books.js"></script>
+</head>
+
+<body data-page="books">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-ivory">Skip to content</a>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header data-site-header class="sticky top-0 z-50 border-b border-transparent bg-ivory/90 backdrop-blur-md transition-[border-color,box-shadow] duration-300 data-scrolled:border-line data-scrolled:shadow-soft">
+    <div class="container-page flex h-[4.5rem] items-center justify-between md:h-20">
+      <a href="/" class="group flex flex-col leading-none" aria-label="The Footnote — home">
+        <span class="font-display text-[1.75rem] font-medium italic text-ink transition-colors group-hover:text-rose-deep sm:text-[1.9rem]">The Footnote<sup class="ml-0.5 font-normal not-italic text-rose-deep text-[0.55em]">*</sup></span>      </a>
+
+      <!-- Desktop & tablet navigation -->
+      <nav aria-label="Main" class="hidden md:block">
+        <ul class="flex items-center gap-6 lg:gap-11">
+          <li><a class="nav-link" href="/">Home</a></li>
+          <li><a class="nav-link" href="/writings/">Writings</a></li>
+          <li><a class="nav-link" href="/books/" aria-current="page">Bookshelf</a></li>
+          <li class="hidden lg:block"><a class="nav-link" href="/#categories">Categories</a></li>
+          <li><a class="nav-link" href="/about/">About</a></li>
+          <!-- Owner sign-in (protected by a password on the server) -->
+          <li><a href="/admin/" class="ml-1 inline-flex items-center rounded-full border border-rose px-4 py-1.5 font-sans text-[0.72rem] font-medium uppercase tracking-[0.16em] text-rose-ink transition-colors duration-300 hover:bg-rose-deep hover:text-ivory">Admin</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false"
+              class="group -mr-2 flex h-11 w-11 items-center justify-center rounded-full md:hidden">
+        <span class="sr-only">Open menu</span>
+        <span class="relative block h-3 w-6" aria-hidden="true">
+          <span class="absolute left-0 top-0 h-px w-6 bg-ink transition duration-300 group-aria-expanded:top-1.5 group-aria-expanded:rotate-45"></span>
+          <span class="absolute bottom-0 left-0 h-px w-6 bg-ink transition duration-300 group-aria-expanded:bottom-[5px] group-aria-expanded:-rotate-45"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <nav id="mobile-menu" aria-label="Mobile" hidden
+         class="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-ivory md:hidden">
+      <ul class="container-page flex flex-col gap-1 py-8">
+        <li><a class="block py-3 font-display text-4xl text-ink" href="/">Home</a></li>
+        <li><a class="block py-3 font-display text-4xl text-ink" href="/writings/">Writings</a></li>
+        <li><a class="block py-3 font-display text-4xl text-ink" href="/books/" aria-current="page">Bookshelf</a></li>
+        <li><a class="block py-3 font-display text-4xl text-ink" href="/#categories">Categories</a></li>
+        <li><a class="block py-3 font-display text-4xl text-ink" href="/about/">About</a></li>
+        <li class="mt-4 border-t border-line pt-4"><a class="inline-flex items-center rounded-full border border-rose px-5 py-2 font-sans text-xs font-medium uppercase tracking-[0.18em] text-rose-ink" href="/admin/">Admin</a></li>
+      </ul>
+      <div class="container-page">
+        <p class="ornament text-xs">✦</p>
+        <p class="mt-6 font-serif italic text-cocoa">“<span data-bind="site:menuQuote.text">I declare after all there is no enjoyment like reading!</span>”</p>
+        <p class="meta mt-2" data-bind="site:menuQuote.cite">Jane Austen</p>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Page introduction (editable in Site settings) -->
+    <section data-edit="site:bookshelf" class="container-page pb-12 pt-12 md:pt-16 lg:pb-16 lg:pt-20">
+      <div class="reveal max-w-3xl">
+        <p class="eyebrow" data-bind="site:bookshelf.eyebrow">The bookshelf</p>
+        <h1 class="mt-4 text-hero" data-bind="site:bookshelf.heading">Bookshelf</h1>
+        <p class="mt-6 max-w-xl font-serif text-lede text-cocoa" data-bind="site:bookshelf.intro">
+          What I'm reading now, the books that stayed with me, and the ones waiting patiently on the pile.
+        </p>
+      </div>
+    </section>
+
+    <!-- Shelves are filled by /js/pages/books.js -->
+    <section class="border-t border-line bg-cream py-16 lg:py-24" aria-labelledby="shelf-reading">
+      <div class="container-page">
+        <div class="mb-10 flex items-center gap-5 lg:mb-14">
+          <h2 id="shelf-reading" class="shrink-0 font-display text-3xl italic lg:text-4xl">Currently reading</h2>
+          <span class="h-px flex-1 bg-line"></span>
+          <span class="meta shrink-0" data-shelf-count="reading"></span>
+        </div>
+        <div data-shelf="reading" data-add="book:reading" class="space-y-16">
+          <p class="py-6 font-serif italic text-umber">Gathering the books…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24" aria-labelledby="shelf-read">
+      <div class="container-page">
+        <div class="mb-10 flex items-center gap-5 lg:mb-14">
+          <h2 id="shelf-read" class="shrink-0 font-display text-3xl italic lg:text-4xl">Read</h2>
+          <span class="h-px flex-1 bg-line"></span>
+          <span class="meta shrink-0" data-shelf-count="read"></span>
+        </div>
+        <div data-shelf="read" data-add="book:read" class="grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-10"></div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-sage-soft/60 py-16 lg:py-24" aria-labelledby="shelf-want">
+      <div class="container-page">
+        <div class="mb-8 flex items-center gap-5 lg:mb-12">
+          <h2 id="shelf-want" class="shrink-0 font-display text-3xl italic lg:text-4xl">Want to read</h2>
+          <span class="h-px flex-1 bg-line"></span>
+          <span class="meta shrink-0" data-shelf-count="want"></span>
+        </div>
+        <ul data-shelf="want" data-add="book:want" class="grid divide-y divide-line border-y border-line sm:grid-cols-2 sm:gap-x-10 sm:divide-y-0 lg:grid-cols-3 [&>li]:border-line sm:[&>li]:border-b"></ul>
+      </div>
+    </section>
+    <noscript><p class="py-10 text-center font-serif text-cocoa">Please turn on JavaScript to see the bookshelf.</p></noscript>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-ink text-linen" data-edit="site:footer">
+    <div class="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
+      <div class="lg:col-span-5">
+        <a href="/" class="font-display text-4xl italic text-ivory">The Footnote<sup class="ml-0.5 font-normal not-italic text-rose text-[0.55em]">*</sup></a>
+        <p class="mt-4 max-w-sm font-serif text-sm leading-relaxed text-sand" data-bind="site:footerText">
+          A literary journal of books, words and quiet afternoons. Thank you for reading.
+        </p>
+      </div>
+      <nav aria-label="Footer" class="lg:col-span-3 lg:col-start-7">
+        <p class="font-sans text-[0.7rem] uppercase tracking-[0.22em] text-rose">Explore</p>
+        <ul class="mt-5 space-y-3 font-serif text-sm">
+          <li><a href="/" class="hover:text-ivory">Home</a></li>
+          <li><a href="/writings/" class="hover:text-ivory">All writings</a></li>
+          <li><a href="/books/" class="hover:text-ivory">Bookshelf</a></li>
+          <li><a href="/#categories" class="hover:text-ivory">Categories</a></li>
+          <li><a href="/about/" class="hover:text-ivory">About</a></li>
+        </ul>
+      </nav>
+      <div class="lg:col-span-3">
+        <p class="font-sans text-[0.7rem] uppercase tracking-[0.22em] text-rose">Elsewhere</p>
+        <ul class="mt-5 space-y-3 font-serif text-sm">
+          <li><a data-site-link="instagram" href="https://www.instagram.com/fabihasayed/" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">Instagram <span class="sr-only">(opens in a new tab)</span></a></li>
+          <li data-site-link-item hidden><a data-site-link="goodreads" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">Goodreads <span class="sr-only">(opens in a new tab)</span></a></li>
+          <li><a data-site-link="email" href="mailto:fabihachoudhury222@gmail.com" class="hover:text-ivory">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-cocoa/50">
+      <div class="container-page flex flex-col gap-2 py-6 font-sans text-xs text-sand sm:flex-row sm:justify-between">
+        <p>© <span data-year>2026</span> The Footnote. <span data-bind="site:copyrightText">All words &amp; photographs by Fabiha.</span></p>
+        <p class="italic" data-bind="site:footerNote">Written slowly, with too much tea.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

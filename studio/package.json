@@ -1,0 +1,20 @@
+{
+  "name": "the-footnote-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio for The Footnote — content structure (schemas) and a backup editor for the site owner's helper. Fabiha uses /admin instead.",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "seed": "sanity exec scripts/seed-categories.js --with-user-token"
+  },
+  "dependencies": {
+    "@sanity/vision": "^6.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.7.0"
+  }
+}

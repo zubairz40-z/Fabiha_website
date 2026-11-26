@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Owner sign-in — The Footnote</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf8f3">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/owner/admin.js"></script>
+</head>
+<body data-page="admin" class="flex min-h-dvh flex-col">
+  <main id="main" class="flex flex-1 items-center justify-center px-5 py-16">
+    <div class="w-full max-w-md">
+      <a href="/" class="block text-center font-display text-4xl italic text-ink">The Footnote<sup class="ml-0.5 font-normal not-italic text-rose-deep text-[0.55em]">*</sup></a>
+
+      <section class="mt-10 rounded-lg border border-line bg-cream p-7 shadow-soft sm:p-9" aria-labelledby="signin-title">
+        <p class="eyebrow">Owner sign-in</p>
+        <h1 id="signin-title" class="mt-3 font-display text-[2.1rem] leading-tight">Hi Fabiha, <em class="text-rose-deep">welcome back</em></h1>
+
+        <!-- Status / messages from the server -->
+        <div data-admin-status class="mt-5 font-serif text-cocoa" aria-live="polite">
+          <p class="italic text-umber">Checking…</p>
+        </div>
+
+        <!-- Password sign-in (checked on the server; the password is never stored in the browser) -->
+        <form data-admin-form class="mt-7" hidden novalidate>
+          <div class="owner-field">
+            <label class="owner-label" for="admin-password">Password</label>
+            <input id="admin-password" name="password" class="owner-input" type="password" autocomplete="current-password" required maxlength="256">
+          </div>
+          <p data-admin-error class="owner-error" role="alert" hidden></p>
+          <button type="submit" class="owner-btn owner-btn--primary mt-5 w-full">Sign in</button>
+          <p class="owner-hint mt-3">You stay signed in for 12 hours on this device. Use “Log out” on shared computers.</p>
+        </form>
+
+        <!-- Shown when already signed in -->
+        <div data-admin-signedin class="mt-6 space-y-3" hidden>
+          <button type="button" data-admin-continue class="owner-btn owner-btn--primary w-full">Continue to Owner Edit Mode</button>
+          <button type="button" data-admin-logout class="owner-btn owner-btn--ghost w-full">Log out</button>
+        </div>
+      </section>
+
+      <p class="mt-8 text-center"><a href="/" class="link-quiet"><span aria-hidden="true">←</span> Back to the website</a></p>
+    </div>
+  </main>
+</body>
+</html>

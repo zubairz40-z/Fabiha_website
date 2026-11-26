@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="An open book with a pressed flower between the pages">
+  <rect width="800" height="800" fill="#ece3d6"/>
+  <path d="M110 250c100-40 200-30 290 20v330c-90-50-190-60-290-20z" fill="#fbf8f3"/>
+  <path d="M690 250c-100-40-200-30-290 20v330c90-50 190-60 290-20z" fill="#f5efe6"/>
+  <path d="M400 270v330" stroke="#d9c9b4" stroke-width="3"/>
+  <g stroke="#e4d9ca" stroke-width="5" stroke-linecap="round"><path d="M160 310h180M160 350h190M160 390h160M450 320h180M450 360h170M450 400h185M450 440h150"/></g>
+  <path d="M250 560c30-60 60-100 100-130" fill="none" stroke="#6f7e64" stroke-width="4"/>
+  <g fill="#c9a29a"><circle cx="352" cy="428" r="22"/><circle cx="300" cy="480" r="14"/></g>
+  <circle cx="352" cy="428" r="9" fill="#f1e2dd"/>
+</svg>

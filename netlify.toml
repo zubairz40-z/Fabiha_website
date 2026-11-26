@@ -1,0 +1,64 @@
+# Netlify reads this file automatically when the site is deployed.
+
+[build]
+  # Turns src/styles.css (Tailwind) into public/css/styles.css
+  command = "npm run build"
+  # The folder that becomes the public website
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Server-side code (writes to Sanity). See netlify/functions/api.mjs
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# "npm run dev" -> Netlify Dev: serves /public, runs /api, applies the rules below,
+# exactly like the live site. Open http://localhost:8888
+# Sign-in uses the same real password + session locally (settings in .env).
+[dev]
+  framework = "#static"
+  publish = "public"
+  port = 8888
+  autoLaunch = true
+
+# Answers from /api are private and must never be cached
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+# Keep the login page out of search engines
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# Every post address (/writings/<post-name>/) shows the single post page.
+# Real files (like /writings/index.html) are still served first.
+[[redirects]]
+  from = "/writings/:slug"
+  to = "/writings/post.html"
+  status = 200
+
+[[redirects]]
+  from = "/writings/:slug/"
+  to = "/writings/post.html"
+  status = 200
+
+# Security headers for every page.
+# Content-Security-Policy: the browser may only run this site's own scripts, load
+# fonts from Google Fonts, photos from Sanity's image CDN, and talk to this site and
+# Sanity's (read-only) API. Pages cannot be shown inside other websites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.sanity.io; connect-src 'self' https://u125nrmq.api.sanity.io https://u125nrmq.apicdn.sanity.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
